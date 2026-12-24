@@ -31,7 +31,7 @@ jobs:
           if [ -z "$INDEX" ]; then echo "No index.html found in zip"; find extracted -maxdepth 3 -type f | head -n 100; exit 1; fi
           ROOT=$(dirname "$INDEX")
           cp -a "$ROOT"/. _site/
-          touch _site/.nojekyll
+          grep -q '6F91702C217ADFD2B2CC48828E051956' _site/index.html || sed -i 's|</head>|<meta name="msvalidate.01" content="6F91702C217ADFD2B2CC48828E051956" /></head>|' _site/index.html; touch _site/.nojekyll
           ls -la _site
       - uses: actions/configure-pages@v5
         with:
