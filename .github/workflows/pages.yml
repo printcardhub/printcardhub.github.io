@@ -25,7 +25,7 @@ jobs:
       - name: Extract website from zip
         run: |
           mkdir -p extracted _site
-          unzip -q -o printcardhub-security-fix-2026-12-24.zip -d extracted
+          unzip -q -o printcardhub-schema-site.zip -d extracted
           INDEX=$(find extracted -iname index.html -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)
           echo "Index file: $INDEX"
           if [ -z "$INDEX" ]; then echo "No index.html found in zip"; find extracted -maxdepth 3 -type f | head -n 100; exit 1; fi
