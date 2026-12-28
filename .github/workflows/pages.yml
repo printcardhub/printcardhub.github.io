@@ -33,6 +33,9 @@ jobs:
           cp -a "$ROOT"/. _site/
           grep -q '6F91702C217ADFD2B2CC48828E051956' _site/index.html || sed -i 's|</head>|<meta name="msvalidate.01" content="6F91702C217ADFD2B2CC48828E051956" /></head>|' _site/index.html; touch _site/.nojekyll
           grep -rl 'january-reset-planner' _site | xargs -r sed -i 's/january-reset-planner/january-planner-bundle/g'         
+          
+          cp card-studio.html _site/card-studio.html
+          cp assets/card-studio.js _site/assets/card-studio.js
       - uses: actions/configure-pages@v5
         with:
           enablement: true
