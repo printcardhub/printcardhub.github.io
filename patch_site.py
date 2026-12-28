@@ -1,0 +1,84 @@
+import os, re, urllib.parse
+S='_site'
+def read(p):
+ return open(p,encoding='utf-8',errors='ignore').read() if os.path.exists(p) else ''
+def write(p,t):
+ os.makedirs(os.path.dirname(p) or '.',exist_ok=True); open(p,'w',encoding='utf-8').write(t)
+def meta(t,desc,title=None):
+ t=re.sub(r'(<meta[^>]+(?:name|property)=["\'](?:description|og:description|twitter:description)["\'][^>]+content=)["\'][^"\']*["\']',r'\g<1>"'+desc+'"',t,flags=re.I)
+ t=re.sub(r'(<meta[^>]+content=)["\'][^"\']*["\']([^>]+(?:name|property)=["\'](?:description|og:description|twitter:description)["\'])',r'\g<1>"'+desc+r'"\g<2>',t,flags=re.I)
+ if title:
+  t=re.sub(r'<title>.*?</title>','<title>'+title+'</title>',t,count=1,flags=re.I|re.S)
+  t=re.sub(r'(<meta[^>]+(?:property|name)=["\'](?:og:title|twitter:title)["\'][^>]+content=)["\'][^"\']*["\']',r'\g<1>"'+title+'"',t,flags=re.I)
+ return t
+def insert_main(t,html,marker):
+ if marker in t: return t
+ if '</main>' in t: return t.replace('</main>',html+'</main>',1)
+ if '<footer' in t: return re.sub(r'<footer',html+'<footer',t,count=1)
+ return t.replace('</body>',html+'</body>',1)
+TABLE_CSS='<style>.pch-table{max-width:1100px;margin:40px auto;padding:0 20px;font-family:Arial,sans-serif}.pch-table table{width:100%;border-collapse:collapse;background:#fff}.pch-table th,.pch-table td{border:1px solid #d8d2c4;padding:12px;text-align:left;vertical-align:top}.pch-table th{background:#173f35;color:#fff}.pch-preview{max-width:760px;margin:28px auto;padding:0 20px}.pch-preview img{width:100%;height:auto;border-radius:18px;box-shadow:0 12px 35px rgba(0,0,0,.18)}</style>'
+def design_table(name,rows):
+ body=''.join('<tr><td><strong>'+a+'</strong></td><td>'+b+'</td><td>'+c+'</td><td>'+d+'</td><td>'+e+'</td></tr>' for a,b,c,d,e in rows)
+ return TABLE_CSS+'<section class="pch-table" data-pch="design-table"><h2>'+name+' design and print specifications</h2><p>Use this table before printing so the finished card, fold, paper and envelope match. Print at 100% (Actual size), test one sheet first, score lightly on the fold line, then fold once.</p><div style="overflow-x:auto"><table><thead><tr><th>Design / use</th><th>Finished size</th><th>Fold</th><th>Paper</th><th>Envelope</th></tr></thead><tbody>'+body+'</tbody></table></div><p>Recommended paper is smooth matte cardstock around 200-300 gsm if your printer supports it; thinner paper also works for a hand-delivered card. Leave the inside blank for a handwritten message unless the design states otherwise.</p></section>'
+STD=[('Classic folded card','5 x 7 in / A5','Fold once, portrait','US Letter or A4 matte cardstock, 200-300 gsm','A7 (5.25 x 7.25 in)'),('Funny / message-led card','5 x 7 in / A5','Fold once, portrait','US Letter or A4 matte cardstock, 200-300 gsm','A7 (5.25 x 7.25 in)'),('Flat note / gift enclosure','5 x 7 in / A5 or trimmed to design','No fold, or fold once if printed as folded card','US Letter or A4 cardstock','A7, or attach to gift with ribbon')]
+CATS={'christmas-cards':'Christmas cards','new-year-cards':'New Year cards','birthday-cards':'Birthday cards','thank-you-cards':'Thank-you cards','wedding-cards':'Wedding cards','valentine-cards':'Valentine cards','anniversary-cards':'Anniversary cards','sympathy-cards':'Sympathy cards','baby-shower':'Baby shower cards','free-cards':'Free printable cards'}
+# Homepage: New Year first in meta
+p=S+'/index.html'; t=read(p)
+if t:
+ t=meta(t,'Printable New Year 2027 cards first, plus free printable cards for birthdays, thank-you notes, weddings and holidays. Print at home on US Letter or A4, fold once to 5x7 in / A5.')
+ write(p,t)
+# Free cards: evergreen title/meta/intro
+p=S+'/free-cards.html'; t=read(p)
+if t:
+ t=meta(t,'Free printable cards for New Year, birthdays, thank-you notes and holidays. Original PrintCardHub designs to print at home on US Letter or A4 and fold to 5x7 in / A5.','Free Printable Cards for Every Occasion | PrintCardHub')
+ t=t.replace('Free Printable Christmas Cards','Free Printable Cards for Every Occasion')
+ t=insert_main(t,design_table('Free printable cards',STD),'data-pch="design-table"')
+ write(p,t)
+# Category design tables
+for slug,name in CATS.items():
+ p=S+'/'+slug+'.html'; t=read(p)
+ if t and slug!='free-cards':
+  t=insert_main(t,design_table(name,STD),'data-pch="design-table"'); write(p,t)
+# New Year preview image (original inline SVG preview)
+p=S+'/new-year-cards.html'; t=read(p)
+if t and 'data-pch="ny-preview"' not in t:
+ svg="<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'><rect width='1200' height='800' fill='#10243e'/><circle cx='210' cy='170' r='8' fill='#f6c453'/><circle cx='980' cy='150' r='10' fill='#f6c453'/><circle cx='860' cy='260' r='6' fill='#ffffff'/><circle cx='330' cy='300' r='6' fill='#ffffff'/><path d='M600 90 L635 210 L760 150 L665 245 L790 260 L665 300 L740 400 L625 330 L600 460 L575 330 L460 400 L535 300 L410 260 L535 245 L440 150 L565 210 Z' fill='#f6c453' opacity='.9'/><text x='600' y='560' text-anchor='middle' font-family='Georgia,serif' font-size='92' fill='#ffffff'>Happy New Year</text><text x='600' y='660' text-anchor='middle' font-family='Georgia,serif' font-size='110' fill='#f6c453'>2027</text><text x='600' y='730' text-anchor='middle' font-family='Arial' font-size='30' fill='#dbe7f5'>Printable card preview - PrintCardHub</text></svg>"
+ src='data:image/svg+xml;charset=utf-8,'+urllib.parse.quote(svg)
+ preview='<figure class="pch-preview" data-pch="ny-preview"><img src="'+src+'" alt="Preview of an original Happy New Year 2027 printable card with gold fireworks on a navy background" width="1200" height="800" loading="eager"><figcaption>Preview: original Happy New Year 2027 card artwork. The printable file prints on US Letter or A4 and folds once to 5 x 7 in / A5 for an A7 envelope.</figcaption></figure>'
+ t=re.sub(r'(</h1>)',r'\g<1>'+preview,t,count=1,flags=re.I)
+ write(p,t)
+# AdSense-ready trust pages: add clear sections, keep existing professional pages
+p=S+'/privacy.html'; t=read(p)
+if t:
+ t=insert_main(t,'<section data-pch="ads-privacy"><h2>Advertising and cookies</h2><p>PrintCardHub may use Google AdSense or similar advertising services in future. Advertising partners may use cookies or similar technologies to serve and measure ads, including personalised ads where permitted. You can manage Google ad personalisation in Google Ads Settings and learn about choices at aboutads.info. We do not ask visitors to click ads, and we do not use fake traffic or invalid clicks.</p><h2>What we collect</h2><p>We only receive information you choose to send by email, plus basic technical logs from hosting and security providers. Purchases and downloads are handled by Gumroad under its own privacy policy.</p><p>Last updated: 28 December 2026.</p></section>','data-pch="ads-privacy"')
+ write(p,t)
+p=S+'/about.html'; t=read(p)
+if t:
+ t=insert_main(t,'<section data-pch="about-evergreen"><h2>Original, evergreen card library</h2><p>PrintCardHub creates original printable cards for New Year, birthdays, thank-you notes, weddings, sympathy, anniversaries and seasonal occasions. Each collection is written and designed for home printing, with clear paper, fold and envelope guidance so visitors can make a real card without specialist equipment.</p><p>We do not publish fake reviews or ratings. Product prices and downloads are shown on the linked Gumroad pages.</p></section>','data-pch="about-evergreen"')
+ write(p,t)
+p=S+'/contact.html'; t=read(p)
+if t:
+ t=insert_main(t,'<section data-pch="contact-help"><h2>Before you write</h2><p>For a download or payment problem, include the Gumroad order email and product name (never send card details or passwords). For a printing problem, tell us your paper size (US Letter or A4), printer model and whether you printed at 100% / Actual size. We read every message and reply as soon as practical.</p></section>','data-pch="contact-help"')
+ write(p,t)
+# Terms page (new)
+terms='''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terms of Use | PrintCardHub</title><meta name="description" content="PrintCardHub terms of use for printable cards: personal use, printing, downloads, refunds via Gumroad, advertising and acceptable use."><link rel="canonical" href="https://printcardhub.github.io/terms"><style>body{margin:0;font-family:Arial,sans-serif;color:#24312d;background:#f7f3ea;line-height:1.65}header,footer{background:#fff;border-bottom:1px solid #ddd;padding:18px 24px}nav a{margin-right:18px;color:#173f35;font-weight:700;text-decoration:none}main{max-width:880px;margin:0 auto;padding:42px 22px}h1,h2{font-family:Georgia,serif;color:#173f35}</style></head><body><header><nav><a href="/">Home</a><a href="/free-cards">Free Cards</a><a href="/new-year-cards">New Year Cards</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></header><main><h1>Terms of Use</h1><p>Last updated: 28 December 2026. By using PrintCardHub you agree to these terms.</p><h2>Printable files and personal use</h2><p>Free and paid PrintCardHub designs are for your personal, non-commercial use. You may print copies for yourself and to give as physical cards. You may not resell, redistribute, upload or share the digital files, or claim the artwork as your own.</p><h2>Printing</h2><p>Cards are designed for US Letter or A4 paper and normally fold once to 5 x 7 in / A5 for an A7 envelope, unless a product page says otherwise. Print at 100% (Actual size) and test one sheet first. Colours may vary by printer, paper and screen.</p><h2>Purchases and downloads</h2><p>Paid products are sold and delivered through Gumroad. Gumroad handles payment, download delivery and its own terms and refund process. PrintCardHub does not receive your full card details.</p><h2>Advertising</h2><p>This site may display advertising, including Google AdSense, in future. Please do not click ads to support us; invalid clicks and fake traffic are prohibited. See our <a href="/privacy">Privacy Policy</a> for cookie and advertising information.</p><h2>Content and availability</h2><p>We work to keep descriptions, sizes and prices accurate, but pages may change. No rating or review is published unless it is genuine. The site is provided as available, without a guarantee that every file will suit every printer.</p><h2>Contact</h2><p>Questions about these terms: use the <a href="/contact">Contact page</a>.</p></main><footer><a href="/about">About</a> <a href="/contact">Contact</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a></footer></body></html>'''
+write(S+'/terms.html',terms)
+# ads.txt: correct placeholder only, never invent a publisher ID
+write(S+'/ads.txt','# PrintCardHub ads.txt - add the real Google AdSense publisher line after approval, for example:\n# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\n')
+# Clean navigation: add Terms after Privacy everywhere; strip any aggregateRating schema
+for root,dirs,files in os.walk(S):
+ for f in files:
+  if f.endswith('.html'):
+   p=os.path.join(root,f); t=read(p); o=t
+   t=re.sub(r',?\s*"aggregateRating"\s*:\s*\{[^}]*\}','',t)
+   if '/terms' not in t:
+    t=re.sub(r'(<a[^>]+href=["\'][^"\']*privacy[^"\']*["\'][^>]*>.*?</a>)',r'\g<1> <a href="/terms">Terms</a>',t,count=1,flags=re.I|re.S)
+   if t!=o: write(p,t)
+# Sitemap: add terms, refresh dates
+p=S+'/sitemap.xml'; t=read(p)
+if t:
+ if '/terms</loc>' not in t:
+  t=t.replace('</urlset>','<url><loc>https://printcardhub.github.io/terms</loc><lastmod>2026-12-28</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url></urlset>')
+ t=t.replace('2026-12-27','2026-12-28')
+ write(p,t)
+print('patch_site: done')
