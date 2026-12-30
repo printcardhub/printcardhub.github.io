@@ -133,3 +133,10 @@ if t and 'free-order-3' not in t:
  js='<script data-pch="free-order-3">(function(){var ls=[].slice.call(document.querySelectorAll("a"));var ny=ls.find(function(e){return e.textContent.indexOf("NEW YEAR CARD")>-1});var ch=ls.find(function(e){return e.textContent.indexOf("3 CHRISTMAS")>-1});if(!ny||!ch)return;function card(e){var x=e;for(var i=0;i<6&&x.parentElement;i++){x=x.parentElement;if(x.querySelectorAll("h3").length===1&&x.textContent.length>80)return x}return e}var a=card(ny),b=card(ch);if(a.parentElement===b.parentElement)b.parentElement.insertBefore(a,b);else if(b.parentNode)b.parentNode.insertBefore(a,b)})();</script>'
  write(p,t.replace('</body>',js+'</body>',1))
 print('v3 done')
+
+# v4 swap free-cards articles in HTML
+p=S+'/free-cards.html'; t=read(p)
+arts=list(re.finditer(r'<article\b.*?</article>',t,re.S|re.I))
+if len(arts)>=2 and 'Christmas' in arts[0].group(0) and 'New Year' in arts[1].group(0):
+ a,b=arts[0],arts[1]; t=t[:a.start()]+b.group(0)+t[a.end():b.start()]+a.group(0)+t[b.end():]; write(p,t)
+print('v4 done',len(arts))
