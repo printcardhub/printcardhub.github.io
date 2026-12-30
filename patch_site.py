@@ -34,6 +34,13 @@ if t:
  t=t.replace('Free Printable Christmas Cards','Free Printable Cards for Every Occasion')
  t=insert_main(t,design_table('Free printable cards',STD),'data-pch="design-table"')
  write(p,t)
+
+# v6 free order common ancestor
+p=S+'/free-cards.html'; t=read(p)
+if t and 'free-order-6' not in t:
+ js='<script data-pch="free-order-6">(function(){var h=[].slice.call(document.querySelectorAll("h3"));var ny=h.find(function(e){return e.textContent.indexOf("Free Happy New Year Card")>-1});var ch=h.find(function(e){return e.textContent.indexOf("3 Designs")>-1});if(!ny||!ch)return;function anc(e){var a=[];while(e){a.push(e);e=e.parentElement}return a}var A=anc(ny),B=anc(ch);var common=A.find(function(e){return B.indexOf(e)>-1&&e!==document.body&&e!==document.documentElement});if(!common)return;var a=ny;while(a.parentElement!==common)a=a.parentElement;var b=ch;while(b.parentElement!==common)b=b.parentElement;a.style.order="-1";common.insertBefore(a,b)})();</script>'
+ write(p,t.replace('</body>',js+'</body>',1))
+print('v6 done')
 # Category design tables
 for slug,name in CATS.items():
  p=S+'/'+slug+'.html'; t=read(p)
