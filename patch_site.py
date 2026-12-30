@@ -123,3 +123,13 @@ if t and 'free-order-2' not in t:
  js='<script data-pch="free-order-2">(function(){function find(s){return [].slice.call(document.querySelectorAll("h3")).find(function(e){return e.textContent.indexOf(s)>-1})}function anc(e){var a=[];while(e){a.push(e);e=e.parentElement}return a}var ny=find("Free Happy New Year Card"),ch=find("3 Designs");if(!ny||!ch)return;var A=anc(ny),B=anc(ch),common=A.find(function(e){return B.indexOf(e)>-1});if(!common)return;var a=ny;while(a.parentElement!==common)a=a.parentElement;var b=ch;while(b.parentElement!==common)b=b.parentElement;common.insertBefore(a,b)})();</script>'
  t=t.replace('</body>',js+'</body>',1); write(p,t)
 print('patch_site 2026-12-30 correction: done')
+
+# v3: global CTA text + free order via download links
+for fn,old,new in [('index.html','Shop Christmas cards','Shop New Year &amp; Evergreen Cards'),('index.html','SHOP CHRISTMAS CARDS','SHOP NEW YEAR &amp; EVERGREEN CARDS'),('index.html','Shop Christmas Cards','Shop New Year &amp; Evergreen Cards')]:
+ p=S+'/'+fn; t=read(p)
+ if t: write(p,t.replace(old,new))
+p=S+'/free-cards.html'; t=read(p)
+if t and 'free-order-3' not in t:
+ js='<script data-pch="free-order-3">(function(){var ls=[].slice.call(document.querySelectorAll("a"));var ny=ls.find(function(e){return e.textContent.indexOf("NEW YEAR CARD")>-1});var ch=ls.find(function(e){return e.textContent.indexOf("3 CHRISTMAS")>-1});if(!ny||!ch)return;function card(e){var x=e;for(var i=0;i<6&&x.parentElement;i++){x=x.parentElement;if(x.querySelectorAll("h3").length===1&&x.textContent.length>80)return x}return e}var a=card(ny),b=card(ch);if(a.parentElement===b.parentElement)b.parentElement.insertBefore(a,b);else if(b.parentNode)b.parentNode.insertBefore(a,b)})();</script>'
+ write(p,t.replace('</body>',js+'</body>',1))
+print('v3 done')
