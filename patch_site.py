@@ -140,3 +140,10 @@ arts=list(re.finditer(r'<article\b.*?</article>',t,re.S|re.I))
 if len(arts)>=2 and 'Christmas' in arts[0].group(0) and 'New Year' in arts[1].group(0):
  a,b=arts[0],arts[1]; t=t[:a.start()]+b.group(0)+t[a.end():b.start()]+a.group(0)+t[b.end():]; write(p,t)
 print('v4 done',len(arts))
+
+# v5 free order via grid order
+p=S+'/free-cards.html'; t=read(p)
+if t and 'free-order-5' not in t:
+ js='<script data-pch="free-order-5">(function(){function find(s){return [].slice.call(document.querySelectorAll("h3")).find(function(e){return e.textContent.indexOf(s)>-1})}function card(e){var x=e;while(x.parentElement){var d=getComputedStyle(x.parentElement).display;if(d==="grid"||d==="flex")return x;x=x.parentElement}return e}var ny=find("Free Happy New Year Card"),ch=find("3 Designs");if(!ny||!ch)return;var a=card(ny),b=card(ch);a.style.order="-1";b.style.order="0";if(a.parentElement===b.parentElement)a.parentElement.insertBefore(a,b)})();</script>'
+ write(p,t.replace('</body>',js+'</body>',1))
+print('v5 done')
