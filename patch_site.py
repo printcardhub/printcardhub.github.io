@@ -154,3 +154,18 @@ if t and 'free-order-5' not in t:
  js='<script data-pch="free-order-5">(function(){function find(s){return [].slice.call(document.querySelectorAll("h3")).find(function(e){return e.textContent.indexOf(s)>-1})}function card(e){var x=e;while(x.parentElement){var d=getComputedStyle(x.parentElement).display;if(d==="grid"||d==="flex")return x;x=x.parentElement}return e}var ny=find("Free Happy New Year Card"),ch=find("3 Designs");if(!ny||!ch)return;var a=card(ny),b=card(ch);a.style.order="-1";b.style.order="0";if(a.parentElement===b.parentElement)a.parentElement.insertBefore(a,b)})();</script>'
  write(p,t.replace('</body>',js+'</body>',1))
 print('v5 done')
+
+# v7 swap Christmas/New Year free card segments in HTML at build time
+p=S+'/free-cards.html'; t=read(p)
+if t:
+ hs=[m.start() for m in re.finditer(r'<h3\b',t,re.I)]
+ ci=[i for i,s in enumerate(hs) if '3 Designs' in t[s:s+300]]
+ ni=[i for i,s in enumerate(hs) if 'Free Happy New Year Card' in t[s:s+300]]
+ if ci and ni and ni[0]==ci[0]+1:
+  a,b=hs[ci[0]],hs[ni[0]]
+  c=hs[ni[0]+1] if ni[0]+1<len(hs) else len(t)
+  t=t[:a]+t[b:c]+t[a:b]+t[c:]
+  write(p,t)
+  print('v7 swapped free cards')
+ else:
+  print('v7 no swap',ci,ni,len(hs))
