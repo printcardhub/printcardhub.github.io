@@ -169,3 +169,10 @@ if t:
   print('v7 swapped free cards')
  else:
   print('v7 no swap',ci,ni,len(hs))
+
+# v8 swap free card banner labels to match v7 order
+p=S+'/free-cards.html'; t=read(p)
+if t:
+ t=t.replace('Free Christmas Cards','@@PCHNY@@',1).replace('Free New Year Card','Free Christmas Cards',1).replace('@@PCHNY@@','Free New Year Card',1)
+ write(p,t)
+print('v8 done')
