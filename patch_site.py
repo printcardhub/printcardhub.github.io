@@ -111,3 +111,15 @@ if t and 'card-studio/</loc>' not in t:
  t=t.replace('</urlset>','<url><loc>https://printcardhub.github.io/card-studio/</loc><lastmod>2026-12-30</lastmod></url></urlset>')
  write(p,t)
 print('patch_site 2026-12-30: done')
+
+# correction: uppercase CTA + robust free-cards reorder
+p=S+'/index.html'; t=read(p)
+if t:
+ t=re.sub(r'(<a[^>]+href=)["\'][^"\']*christmas-cards[^"\']*["\']([^>]*>\s*)SHOP CHRISTMAS CARDS',r'\g<1>"/new-year-cards"\g<2>SHOP NEW YEAR &amp; EVERGREEN CARDS',t,count=1)
+ t=t.replace('SHOP CHRISTMAS CARDS','SHOP NEW YEAR &amp; EVERGREEN CARDS',1)
+ write(p,t)
+p=S+'/free-cards.html'; t=read(p)
+if t and 'free-order-2' not in t:
+ js='<script data-pch="free-order-2">(function(){function find(s){return [].slice.call(document.querySelectorAll("h3")).find(function(e){return e.textContent.indexOf(s)>-1})}function anc(e){var a=[];while(e){a.push(e);e=e.parentElement}return a}var ny=find("Free Happy New Year Card"),ch=find("3 Designs");if(!ny||!ch)return;var A=anc(ny),B=anc(ch),common=A.find(function(e){return B.indexOf(e)>-1});if(!common)return;var a=ny;while(a.parentElement!==common)a=a.parentElement;var b=ch;while(b.parentElement!==common)b=b.parentElement;common.insertBefore(a,b)})();</script>'
+ t=t.replace('</body>',js+'</body>',1); write(p,t)
+print('patch_site 2026-12-30 correction: done')
