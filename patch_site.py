@@ -82,3 +82,32 @@ if t:
  t=t.replace('2026-12-27','2026-12-28')
  write(p,t)
 print('patch_site: done')
+
+# 2026-12-30 daily fixes: planners, evergreen homepage/free-cards, card-studio slash
+p=S+'/planners.html'; t=read(p)
+if t and '2027-budget-bill-planner-printable' not in t:
+ cards='<section data-pch="planners-2026-12-30"><h2>New 2027 planners</h2><article><h3>2027 Budget &amp; Bill Planner Printable</h3><p>Plan monthly budgets and track bills through 2027. 12-page PDF, US Letter/A4, reprint monthly. Personal use, instant download, digital only.</p><p>$5.99</p><a href="https://freelanceclientkit.gumroad.com/l/2027-budget-bill-planner-printable">BUY — 2027 BUDGET &amp; BILL PLANNER, $5.99</a></article><article><h3>2027 Habit Tracker &amp; Goal Planner Printable</h3><p>Track habits and goals through 2027. 10-page PDF, US Letter/A4, reprint monthly. Personal use, instant download, digital only.</p><p>$4.99</p><a href="https://freelanceclientkit.gumroad.com/l/2027-habit-tracker-goal-planner-printable">BUY — 2027 HABIT TRACKER, $4.99</a></article></section>'
+ schema='<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"Product","name":"2027 Budget & Bill Planner Printable","offers":{"@type":"Offer","price":"5.99","priceCurrency":"USD","url":"https://freelanceclientkit.gumroad.com/l/2027-budget-bill-planner-printable"}},{"@type":"Product","name":"2027 Habit Tracker & Goal Planner Printable","offers":{"@type":"Offer","price":"4.99","priceCurrency":"USD","url":"https://freelanceclientkit.gumroad.com/l/2027-habit-tracker-goal-planner-printable"}}]}</script>'
+ t=t.replace('</head>',schema+'</head>',1)
+ t=insert_main(t,cards,'data-pch="planners-2026-12-30"')
+ write(p,t)
+p=S+'/index.html'; t=read(p)
+if t:
+ t=re.sub(r'href=(["\'])[^"\']*christmas-cards[^"\']*\1([^>]*>\s*)Shop Christmas Cards',r'href="/new-year-cards"\2Shop New Year &amp; Evergreen Cards',t,count=1)
+ t=t.replace('Shop Christmas Cards','Shop New Year &amp; Evergreen Cards',1)
+ t=t.replace('Get free Christmas cards','Get free New Year &amp; evergreen cards',1)
+ t=t.replace('Printable Christmas &amp; New Year cards','Printable New Year &amp; evergreen cards',1)
+ t=t.replace('Printable Christmas & New Year cards','Printable New Year & evergreen cards',1)
+ t=t.replace('Christmas cards, New Year cards and printable sets','New Year cards, evergreen cards, planners and printable sets',1)
+ write(p,t)
+p=S+'/free-cards.html'; t=read(p)
+if t and 'data-pch="free-order"' not in t:
+ js='<script data-pch="free-order">document.addEventListener("DOMContentLoaded",function(){var h=[].slice.call(document.querySelectorAll("h3"));var ny=h.find(function(e){return e.textContent.indexOf("Free Happy New Year Card")>-1});var ch=h.find(function(e){return e.textContent.indexOf("3 Designs")>-1});if(!ny||!ch)return;var a=ny,b=ch;while(a&&b&&a.parentElement!==b.parentElement){a=a.parentElement;b=b.parentElement}if(a&&b&&a.parentElement)a.parentElement.insertBefore(a,b)});</script>'
+ t=t.replace('</body>',js+'</body>',1); write(p,t)
+os.makedirs(S+'/card-studio',exist_ok=True)
+write(S+'/card-studio/index.html','<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Card Studio | PrintCardHub</title><link rel="canonical" href="https://printcardhub.github.io/card-studio"><meta http-equiv="refresh" content="0; url=/card-studio"></head><body><p><a href="/card-studio">Open the PrintCardHub Card Studio</a></p><script>location.replace("/card-studio")</script></body></html>')
+p=S+'/sitemap.xml'; t=read(p)
+if t and 'card-studio/</loc>' not in t:
+ t=t.replace('</urlset>','<url><loc>https://printcardhub.github.io/card-studio/</loc><lastmod>2026-12-30</lastmod></url></urlset>')
+ write(p,t)
+print('patch_site 2026-12-30: done')
