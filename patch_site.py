@@ -201,3 +201,13 @@ try:
   if _n:write(_pp,_ph)
 except Exception:
  pass
+
+# v11: fix funny New Year slug (website had funny-happy-..., Gumroad is funny-new-year-2027-cards)
+try:
+ for _root,_dirs,_files in os.walk(S):
+  for _fn in _files:
+   if _fn.endswith('.html'):
+    _fp=os.path.join(_root,_fn);_fh=read(_fp)
+    if _fh and 'funny-happy-new-year-cards-2027' in _fh:write(_fp,_fh.replace('funny-happy-new-year-cards-2027','funny-new-year-2027-cards'))
+except Exception:
+ pass
