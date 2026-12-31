@@ -211,3 +211,16 @@ try:
     if _fh and 'funny-happy-new-year-cards-2027' in _fh:write(_fp,_fh.replace('funny-happy-new-year-cards-2027','funny-new-year-2027-cards'))
 except Exception:
  pass
+
+# v12: fix 3 related Gumroad slugs on new-year page (all verified 404 -> live candidates)
+try:
+ _fixes=[(r'christmas-new-year-bundle(?![-\w])','christmas-new-year-card-mega-bundle'),(r'printable-christmas-cards(?![-\w])','printable-christmas-cards-10-designs'),(r'gift-tags-cards(?![-\w])','christmas-gift-tags-cards-pack')]
+ for _root,_dirs,_files in os.walk(S):
+  for _fn in _files:
+   if _fn.endswith('.html'):
+    _fp=os.path.join(_root,_fn);_fh=read(_fp);_orig=_fh
+    if _fh:
+     for _old,_new in _fixes:_fh=re.sub(_old,_new,_fh)
+     if _fh!=_orig:write(_fp,_fh)
+except Exception:
+ pass
