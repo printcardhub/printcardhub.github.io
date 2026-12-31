@@ -187,3 +187,17 @@ if t:
  t=t.replace('Free Christmas Cards','@@PCHNY@@',1).replace('Free New Year Card','Free Christmas Cards',1).replace('@@PCHNY@@','Free New Year Card',1)
  write(p,t)
 print('v8 done')
+
+# v10: reading tracker after budget/habit insertion (idempotent)
+try:
+ _pp=S+'/planners.html';_ph=read(_pp);_slug='2027-reading-tracker-book-log-printable'
+ if _ph and _slug not in _ph:
+  _card='<article><h3>2027 Reading Tracker &amp; Book Log Printable</h3><p>Set a 2027 reading goal, log up to 60 books with star ratings, write reviews and save favourite quotes. 12-page PDF, US Letter/A4, reprint log pages as needed. Personal use, instant download, digital only.</p><p>$4.99</p><p><a href="https://freelanceclientkit.gumroad.com/l/2027-reading-tracker-book-log-printable">BUY — 2027 READING TRACKER, $4.99</a></p></article>'
+  _pat=re.compile(r'(<a[^>]+2027-habit-tracker-goal-planner-printable[^>]*>.*?</a>\s*(?:</p>\s*)?(?:</article>)?)',re.I|re.S)
+  _ph,_n=_pat.subn(lambda m:m.group(1)+_card,_ph,count=1)
+  if _n and 'ItemList' in _ph:
+   _entry=',{"@type":"Product","name":"2027 Reading Tracker & Book Log Printable","offers":{"@type":"Offer","price":"4.99","priceCurrency":"USD","url":"https://freelanceclientkit.gumroad.com/l/2027-reading-tracker-book-log-printable"}}'
+   _ph=_ph.replace('}}]}</script>','}}'+_entry+']}</script>',1)
+  if _n:write(_pp,_ph)
+except Exception:
+ pass
