@@ -35,6 +35,17 @@ if t:
  t=insert_main(t,design_table('Free printable cards',STD),'data-pch="design-table"')
  write(p,t)
 
+# v9: add 2027 Reading Tracker card to planners (idempotent)
+try:
+ _pp=S+'/planners.html';_ph=read(_pp);_slug='2027-reading-tracker-book-log-printable'
+ if _ph and _slug not in _ph:
+  _card='<article><h3>2027 Reading Tracker &amp; Book Log Printable</h3><p>Set a 2027 reading goal, log up to 60 books with star ratings, write reviews and save favourite quotes. 12-page PDF, US Letter/A4, reprint log pages as needed. Personal use, instant download, digital only.</p><p>$4.99</p><p><a href="https://freelanceclientkit.gumroad.com/l/2027-reading-tracker-book-log-printable">BUY — 2027 READING TRACKER, $4.99</a></p></article>'
+  _pat=re.compile(r'(<a[^>]+2027-habit-tracker-goal-planner-printable[^>]*>.*?</a>\s*(?:</p>\s*)?(?:</article>)?)',re.I|re.S)
+  _new,_n=_pat.subn(lambda m:m.group(1)+_card,_ph,count=1)
+  if _n:write(_pp,_new)
+except Exception:
+ pass
+
 # v6 free order common ancestor
 p=S+'/free-cards.html'; t=read(p)
 if t and 'free-order-6' not in t:
