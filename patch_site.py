@@ -383,3 +383,12 @@ try:
   write(S+'/'+_old+'.html',"<!doctype html><html><head><meta charset='utf-8'><link rel='canonical' href='https://printcardhub.github.io/"+_new+"'><meta http-equiv='refresh' content='0;url=/"+_new+"'><title>Redirecting | PrintCardHub</title></head><body><p><a href='/"+_new+"'>Continue to PrintCardHub</a></p></body></html>")
 except Exception:
  pass
+
+# v26 light animation
+try:
+ _css="<style data-pch='anim'>@keyframes pchfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}body{animation:pchfade .45s ease-out}a,button{transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease}a:hover,button:hover{transform:translateY(-2px)}article,.card{transition:transform .2s ease,box-shadow .2s ease}article:hover,.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.12)}@media(prefers-reduced-motion:reduce){body,a,button,article,.card{animation:none;transition:none}}</style>"
+ for _fn in ['index.html','planners.html','free-cards.html','cozy-coloring.html','journal-prompts.html','planner-bundle.html','ai-prompt-pack.html','plan-your-week.html']:
+  _p=S+'/'+_fn;_h=read(_p)
+  if _h and "data-pch='anim'" not in _h: write(_p,_h.replace('</head>',_css+'</head>',1))
+except Exception:
+ pass
