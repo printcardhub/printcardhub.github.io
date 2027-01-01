@@ -392,3 +392,12 @@ try:
   if _h and "data-pch='anim'" not in _h: write(_p,_h.replace('</head>',_css+'</head>',1))
 except Exception:
  pass
+
+# v27 premium look
+try:
+ _css="<style data-pch='premium'>:root{--ink:#263238;--sage:#5f7a61;--cream:#fffaf2;--gold:#c49a3f}body{background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}h1,h2,h3{letter-spacing:.2px;line-height:1.2}section[data-pch='new-products']{background:linear-gradient(180deg,#fffdf8,#f4efe4);border:1px solid #e7ddc8;border-radius:24px;padding:36px 24px!important;box-shadow:0 18px 40px rgba(38,50,56,.08)}section[data-pch='new-products'] h2{text-align:center;font-size:clamp(28px,4vw,40px);margin:0 0 8px}section[data-pch='new-products'] article{background:#fff;border:1px solid #eadfc9;border-radius:18px;padding:16px;box-shadow:0 8px 22px rgba(38,50,56,.07);display:flex;flex-direction:column}section[data-pch='new-products'] img{border-radius:12px;aspect-ratio:2/3;object-fit:cover}section[data-pch='new-products'] h3{font-size:20px;margin:14px 0 6px}section[data-pch='new-products'] p{font-family:Arial,sans-serif;color:#546e7a;line-height:1.5;margin:6px 0}section[data-pch='new-products'] strong{font-size:22px;color:var(--ink)}section[data-pch='new-products'] a[href*='gumroad']{display:block;text-align:center;background:var(--sage);color:#fff!important;text-decoration:none;font-family:Arial,sans-serif;font-weight:700;padding:12px 16px;border-radius:999px;margin-top:auto}section[data-pch='new-products'] a[href*='gumroad']:hover{background:#4c654e;box-shadow:0 8px 18px rgba(95,122,97,.35)}@media(max-width:640px){section[data-pch='new-products']{padding:24px 14px!important;border-radius:16px}section[data-pch='new-products'] article{padding:12px}}</style>"
+ for _fn in ['index.html','planners.html']:
+  _p=S+'/'+_fn;_h=read(_p)
+  if _h and "data-pch='premium'" not in _h: write(_p,_h.replace('</head>',_css+'</head>',1))
+except Exception:
+ pass
