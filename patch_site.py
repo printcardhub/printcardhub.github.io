@@ -247,3 +247,14 @@ try:
   if _n:write(_pp,_ph)
 except Exception:
  pass
+
+# v14: homepage CTA anchor may contain nested markup
+try:
+ _ip=S+'/index.html';_ih=read(_ip)
+ if _ih and 'SHOP NEW YEAR' in _ih:
+  def _cta2(m):
+   a=m.group(0);a=re.sub(r'href=(["\'])[^"\']*\1',r'href=\1planners\1',a,count=1);a=a.replace('SHOP NEW YEAR &amp; EVERGREEN CARDS','SHOP PLANNERS &amp; EVERGREEN CARDS').replace('SHOP NEW YEAR & EVERGREEN CARDS','SHOP PLANNERS & EVERGREEN CARDS');return a
+  _ih2=re.sub(r'<a\b[^>]*>(?:(?!</a>).){0,400}?SHOP NEW YEAR &(?:amp;)? EVERGREEN CARDS(?:(?!</a>).){0,200}?</a>',_cta2,_ih,count=1,flags=re.I|re.S)
+  if _ih2!=_ih:write(_ip,_ih2)
+except Exception:
+ pass
