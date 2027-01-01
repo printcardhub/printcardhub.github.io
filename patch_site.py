@@ -35,6 +35,19 @@ if t:
  t=insert_main(t,design_table('Free printable cards',STD),'data-pch="design-table"')
  write(p,t)
 
+# v20 portrait pin images
+try:
+ _pins=[('pin-coloring.svg','#fff3e0','Cozy Coloring','Pages','12 bold and easy pages','$4.99'),('pin-journal.svg','#e8f5e9','2027 Journal','Prompts','36 gentle prompts','$4.99'),('pin-bundle.svg','#fff8e1','2027 Planner','Bundle','4 planners in one','$9.99'),('pin-ai.svg','#e3f2fd','AI Prompt Pack','for Sellers','60 original prompts','$7.99'),('pin-workbook.svg','#f3e5f5','Plan Your','Week','7-lesson workbook','$6.99')]
+ for _f,_bg,_a,_b,_c,_pr in _pins:
+  write(S+'/'+_f,"<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='1500'><rect width='1000' height='1500' fill='"+_bg+"'/><rect x='60' y='60' width='880' height='1380' fill='none' stroke='#263238' stroke-width='6'/><text x='500' y='560' font-family='Georgia' font-size='92' text-anchor='middle' fill='#263238'>"+_a+"</text><text x='500' y='680' font-family='Georgia' font-size='92' text-anchor='middle' fill='#263238'>"+_b+"</text><text x='500' y='820' font-family='Arial' font-size='44' text-anchor='middle' fill='#455a64'>"+_c+"</text><text x='500' y='960' font-family='Arial' font-size='64' font-weight='bold' text-anchor='middle' fill='#263238'>"+_pr+"</text><text x='500' y='1120' font-family='Arial' font-size='36' text-anchor='middle' fill='#455a64'>PrintCardHub - print at home</text></svg>")
+ _map={'Cozy+Coloring+Pages':'/pin-coloring.svg','2027+Journal+Prompts':'/pin-journal.svg','2027+Planner+Bundle':'/pin-bundle.svg','AI+Prompt+Pack':'/pin-ai.svg','Plan+Your+Week':'/pin-workbook.svg'}
+ for _fn in ['index.html','planners.html']:
+  _p=S+'/'+_fn;_h=read(_p)
+  for _k,_v in _map.items(): _h=re.sub(r"https://placehold\.co/[^']*text="+re.escape(_k)+r"[^']*",_v,_h)
+  if _h: write(_p,_h)
+except Exception:
+ pass
+
 # v19 new products section
 try:
  _new="<section data-pch='new-products' style='max-width:1100px;margin:40px auto;padding:0 20px;font-family:Arial'><h2>New at PrintCardHub</h2><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px'>"+''.join(["<article><img src='https://placehold.co/1000x1500/"+c+"/263238/png?text="+u+"&font=playfair-display' alt='"+n+"' style='width:100%;height:auto'><h3>"+n+"</h3><p>"+d+"</p><p><strong>$"+pr+"</strong></p><p><a href='https://freelanceclientkit.gumroad.com/l/"+s+"'>Buy on Gumroad</a></p></article>" for n,d,pr,s,c,u in [('Cozy Coloring Pages','12 bold and easy printable pages.','4.99','cozy-coloring-pages','fff3e0','Cozy+Coloring+Pages'),('2027 Journal Prompts','36 gentle prompts with lined space.','4.99','2027-journal-prompts','e8f5e9','2027+Journal+Prompts'),('2027 Planner Bundle','January, vision board, budget and habit planners.','9.99','2027-planner-bundle','fff8e1','2027+Planner+Bundle'),('Printable Seller AI Prompt Pack','60 prompts for ideas, listings, Pinterest and SEO.','7.99','printable-seller-ai-prompts','e3f2fd','AI+Prompt+Pack'),('Plan Your Week Workbook','7 lessons for calmer, clearer weeks.','6.99','plan-your-week-workbook','f3e5f5','Plan+Your+Week')]])+"</div></section>"
