@@ -35,6 +35,20 @@ if t:
  t=insert_main(t,design_table('Free printable cards',STD),'data-pch="design-table"')
  write(p,t)
 
+# v23 png pin images
+try:
+ import urllib.request
+ for _f,_c,_t in [('pin-coloring','fff3e0','Cozy+Coloring+Pages%0A12+bold+and+easy+pages%0A%244.99'),('pin-journal','e8f5e9','2027+Journal+Prompts%0A36+gentle+prompts%0A%244.99'),('pin-bundle','fff8e1','2027+Planner+Bundle%0A4+planners+in+one%0A%249.99'),('pin-ai','e3f2fd','AI+Prompt+Pack%0A60+prompts+for+sellers%0A%247.99'),('pin-workbook','f3e5f5','Plan+Your+Week%0A7-lesson+workbook%0A%246.99')]:
+  _d=urllib.request.urlopen('https://placehold.co/1000x1500/'+_c+'/263238/png?text='+_t+'&font=playfair-display',timeout=20).read()
+  open(S+'/'+_f+'.png','wb').write(_d)
+ for _fn in ['index.html','planners.html','cozy-coloring.html','journal-prompts.html','planner-bundle.html','ai-prompt-pack.html','plan-your-week.html']:
+  _p=S+'/'+_fn;_h=read(_p)
+  for _k,_v in {'Cozy+Coloring+Pages':'/pin-coloring.png','2027+Journal+Prompts':'/pin-journal.png','2027+Planner+Bundle':'/pin-bundle.png','AI+Prompt+Pack':'/pin-ai.png','Plan+Your+Week':'/pin-workbook.png'}.items(): _h=re.sub(r"https://placehold\.co/[^']*text="+re.escape(_k)+r"[^']*",_v,_h)
+  _h=_h.replace('pin-coloring.svg','pin-coloring.png').replace('pin-journal.svg','pin-journal.png').replace('pin-bundle.svg','pin-bundle.png').replace('pin-ai.svg','pin-ai.png').replace('pin-workbook.svg','pin-workbook.png')
+  if _h: write(_p,_h)
+except Exception:
+ pass
+
 # v21 landing pages + pin image fix
 try:
  _orig_insert=insert_main
@@ -344,3 +358,13 @@ try:
 except Exception:
  pass
 # v22 deploy retry
+
+# v24 png replace last
+try:
+ for _fn in ['index.html','planners.html','cozy-coloring.html','journal-prompts.html','planner-bundle.html','ai-prompt-pack.html','plan-your-week.html']:
+  _p=S+'/'+_fn;_h=read(_p)
+  for _k,_v in {'Cozy+Coloring+Pages':'/pin-coloring.png','2027+Journal+Prompts':'/pin-journal.png','2027+Planner+Bundle':'/pin-bundle.png','AI+Prompt+Pack':'/pin-ai.png','Plan+Your+Week':'/pin-workbook.png'}.items(): _h=re.sub(r"https://placehold\.co/[^']*text="+re.escape(_k)+r"[^']*",_v,_h)
+  _h=_h.replace('pin-coloring.svg','pin-coloring.png').replace('pin-journal.svg','pin-journal.png').replace('pin-bundle.svg','pin-bundle.png').replace('pin-ai.svg','pin-ai.png').replace('pin-workbook.svg','pin-workbook.png')
+  if _h: write(_p,_h)
+except Exception:
+ pass
