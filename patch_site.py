@@ -35,6 +35,18 @@ if t:
  t=insert_main(t,design_table('Free printable cards',STD),'data-pch="design-table"')
  write(p,t)
 
+
+# v18: IndexNow key, sitemap refresh, preview insertion fallback
+try:
+ write(S+'/pch2027a1b2c3d4e5f6a7b8c9d0e1f2a3.txt','pch2027a1b2c3d4e5f6a7b8c9d0e1f2a3')
+ _sm=read(S+'/sitemap.xml')
+ if _sm: write(S+'/sitemap.xml',_sm.replace('2026-12-28','2027-01-01'))
+ for _fn,_img,_alt in [('planners.html','preview-planners.svg','2027 printable planners preview'),('free-cards.html','preview-cards.svg','Printable greeting cards preview'),('index.html','preview-home.svg','PrintCardHub printable cards and planners preview')]:
+  _p=S+'/'+_fn;_h=read(_p)
+  if _h and _img not in _h: write(_p,insert_main(_h,"<figure style='text-align:center'><img src='"+_img+"' alt='"+_alt+"' width='1000' height='1500' loading='lazy' style='max-width:420px;width:100%;height:auto'></figure>",_img))
+except Exception:
+ pass
+
 # v9: add 2027 Reading Tracker card to planners (idempotent)
 try:
  _pp=S+'/planners.html';_ph=read(_pp);_slug='2027-reading-tracker-book-log-printable'
