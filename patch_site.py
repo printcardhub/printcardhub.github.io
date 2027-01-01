@@ -35,6 +35,15 @@ if t:
  t=insert_main(t,design_table('Free printable cards',STD),'data-pch="design-table"')
  write(p,t)
 
+# v19 new products section
+try:
+ _new="<section data-pch='new-products' style='max-width:1100px;margin:40px auto;padding:0 20px;font-family:Arial'><h2>New at PrintCardHub</h2><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px'>"+''.join(["<article><img src='https://placehold.co/1000x1500/"+c+"/263238/png?text="+u+"&font=playfair-display' alt='"+n+"' style='width:100%;height:auto'><h3>"+n+"</h3><p>"+d+"</p><p><strong>$"+pr+"</strong></p><p><a href='https://freelanceclientkit.gumroad.com/l/"+s+"'>Buy on Gumroad</a></p></article>" for n,d,pr,s,c,u in [('Cozy Coloring Pages','12 bold and easy printable pages.','4.99','cozy-coloring-pages','fff3e0','Cozy+Coloring+Pages'),('2027 Journal Prompts','36 gentle prompts with lined space.','4.99','2027-journal-prompts','e8f5e9','2027+Journal+Prompts'),('2027 Planner Bundle','January, vision board, budget and habit planners.','9.99','2027-planner-bundle','fff8e1','2027+Planner+Bundle'),('Printable Seller AI Prompt Pack','60 prompts for ideas, listings, Pinterest and SEO.','7.99','printable-seller-ai-prompts','e3f2fd','AI+Prompt+Pack'),('Plan Your Week Workbook','7 lessons for calmer, clearer weeks.','6.99','plan-your-week-workbook','f3e5f5','Plan+Your+Week')]])+"</div></section>"
+ for _fn in ['index.html','planners.html']:
+  _p=S+'/'+_fn;_h=read(_p)
+  if _h: write(_p,insert_main(_h,_new,'new-products'))
+except Exception:
+ pass
+
 
 # v18: IndexNow key, sitemap refresh, preview insertion fallback
 try:
