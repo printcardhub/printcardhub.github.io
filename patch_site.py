@@ -270,3 +270,15 @@ try:
   write(_ip,_pre+_sep+_post)
 except Exception:
  pass
+
+# v16: CTA source is title case, rendered uppercase by CSS
+try:
+ _ip=S+'/index.html';_ih=read(_ip)
+ if _ih and 'Shop New Year &amp; Evergreen Cards' in _ih:
+  _ih=_ih.replace('Shop New Year &amp; Evergreen Cards','Shop Planners &amp; Evergreen Cards',1)
+  _pre,_sep,_post=_ih.partition('Shop Planners &amp; Evergreen Cards')
+  _idx=_pre.rfind('christmas-cards')
+  if _idx!=-1:_pre=_pre[:_idx]+'planners'+_pre[_idx+len('christmas-cards'):]
+  write(_ip,_pre+_sep+_post)
+except Exception:
+ pass
