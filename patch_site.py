@@ -368,3 +368,18 @@ try:
   if _h: write(_p,_h)
 except Exception:
  pass
+
+# v25 buyer wording canonical redirects
+try:
+ _seo=[('cozy-coloring.html','Cozy Coloring Pages to Print at Home','12 bold and easy printable coloring pages for adults. Print at home on US Letter or A4. $4.99.'),('journal-prompts.html','2027 Journal Prompts Printable','36 gentle journal prompts with lined writing space for a calmer, clearer year. $4.99.'),('planner-bundle.html','2027 Printable Planner Bundle','January planner, vision board, budget planner and habit tracker printable bundle. $9.99.'),('ai-prompt-pack.html','AI Prompt Pack for Printable Sellers','60 ChatGPT prompts for digital product ideas, Etsy and Gumroad listings, Pinterest and SEO. $7.99.'),('plan-your-week.html','Weekly Planner Workbook Printable','7-lesson plan your week workbook with exercises and a reusable weekly planner page. $6.99.')]
+ for _fn,_t,_d in _seo:
+  _p=S+'/'+_fn;_h=read(_p);_slug=_fn[:-5]
+  _h=re.sub(r'<title>.*?</title>','<title>'+_t+' | PrintCardHub</title>',_h)
+  _h=re.sub(r"<meta name='description' content='[^']*'","<meta name='description' content='"+_d+"'",_h)
+  _h=re.sub(r'<h1>.*?</h1>','<h1>'+_t+'</h1>',_h)
+  if 'rel=\'canonical\'' not in _h: _h=_h.replace('</head>',"<link rel='canonical' href='https://printcardhub.github.io/"+_slug+"'></head>")
+  write(_p,_h)
+ for _old,_new in [('coloring-pages','cozy-coloring'),('journal','journal-prompts'),('bundle','planner-bundle'),('ai-prompts','ai-prompt-pack'),('workbook','plan-your-week')]:
+  write(S+'/'+_old+'.html',"<!doctype html><html><head><meta charset='utf-8'><link rel='canonical' href='https://printcardhub.github.io/"+_new+"'><meta http-equiv='refresh' content='0;url=/"+_new+"'><title>Redirecting | PrintCardHub</title></head><body><p><a href='/"+_new+"'>Continue to PrintCardHub</a></p></body></html>")
+except Exception:
+ pass
