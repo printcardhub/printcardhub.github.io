@@ -258,3 +258,15 @@ try:
   if _ih2!=_ih:write(_ip,_ih2)
 except Exception:
  pass
+
+# v15: homepage CTA simple targeted replace
+try:
+ _ip=S+'/index.html';_ih=read(_ip)
+ if _ih and 'SHOP NEW YEAR' in _ih:
+  _ih=_ih.replace('SHOP NEW YEAR','SHOP PLANNERS',1)
+  _pre,_sep,_post=_ih.partition('SHOP PLANNERS')
+  _idx=_pre.rfind('christmas-cards')
+  if _idx!=-1:_pre=_pre[:_idx]+'planners'+_pre[_idx+len('christmas-cards'):]
+  write(_ip,_pre+_sep+_post)
+except Exception:
+ pass
