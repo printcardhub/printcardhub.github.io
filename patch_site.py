@@ -224,3 +224,26 @@ try:
      if _fh!=_orig:write(_fp,_fh)
 except Exception:
  pass
+
+# v13: homepage CTA to planners + meal planner card (2027-01-01)
+try:
+ _ip=S+'/index.html';_ih=read(_ip)
+ if _ih and 'SHOP NEW YEAR &amp; EVERGREEN CARDS' in _ih or 'SHOP NEW YEAR & EVERGREEN CARDS' in _ih:
+  def _cta(m):
+   a=m.group(0);a=re.sub(r'href=(["\'])(?:/?christmas-cards|christmas-cards\.html)\1',r'href=\1planners\1',a,count=1);a=a.replace('SHOP NEW YEAR &amp; EVERGREEN CARDS','SHOP PLANNERS &amp; EVERGREEN CARDS').replace('SHOP NEW YEAR & EVERGREEN CARDS','SHOP PLANNERS & EVERGREEN CARDS');return a
+  _ih2=re.sub(r'<a\b[^>]*>\s*SHOP NEW YEAR &(?:amp;)? EVERGREEN CARDS\s*</a>',_cta,_ih,count=1,flags=re.I)
+  if _ih2!=_ih:write(_ip,_ih2)
+except Exception:
+ pass
+try:
+ _pp=S+'/planners.html';_ph=read(_pp);_slug='weekly-meal-planner-grocery-list-printable'
+ if _ph and _slug not in _ph:
+  _card='<article><h3>Weekly Meal Planner &amp; Grocery List Printable</h3><p>Plan breakfast, lunch and dinner for the whole week, then shop once with the matching grocery list. 12 printable pages, US Letter/A4, reprint the weekly pages as needed. Personal use, instant download, digital only.</p><p>$4.99</p><p><a href="https://freelanceclientkit.gumroad.com/l/weekly-meal-planner-grocery-list-printable">BUY — WEEKLY MEAL PLANNER, $4.99</a></p></article>'
+  _pat=re.compile(r'(<a[^>]+2027-reading-tracker-book-log-printable[^>]*>.*?</a>\s*(?:</p>\s*)?(?:</article>)?)',re.I|re.S)
+  _ph,_n=_pat.subn(lambda m:m.group(1)+_card,_ph,count=1)
+  if _n and 'ItemList' in _ph:
+   _entry=',{"@type":"Product","name":"Weekly Meal Planner & Grocery List Printable","offers":{"@type":"Offer","price":"4.99","priceCurrency":"USD","url":"https://freelanceclientkit.gumroad.com/l/weekly-meal-planner-grocery-list-printable"}}'
+   _ph=_ph.replace('}}]}</script>','}}'+_entry+']}</script>',1)
+  if _n:write(_pp,_ph)
+except Exception:
+ pass
