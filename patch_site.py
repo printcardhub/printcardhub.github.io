@@ -35,6 +35,17 @@ if t:
  t=insert_main(t,design_table('Free printable cards',STD),'data-pch="design-table"')
  write(p,t)
 
+# v21 landing pages + pin image fix
+try:
+ _orig_insert=insert_main
+ def insert_main(t,html,marker):
+  for _k,_v in {'Cozy+Coloring+Pages':'/pin-coloring.svg','2027+Journal+Prompts':'/pin-journal.svg','2027+Planner+Bundle':'/pin-bundle.svg','AI+Prompt+Pack':'/pin-ai.svg','Plan+Your+Week':'/pin-workbook.svg'}.items(): html=re.sub(r"https://placehold\.co/[^']*text="+re.escape(_k)+r"[^']*",_v,html)
+  return _orig_insert(t,html,marker)
+ for _slug,_img,_name,_desc,_pr,_g in [('cozy-coloring','pin-coloring.svg','Cozy Coloring Pages','12 bold and easy printable coloring pages for slow evenings. Print at home on US Letter or A4.','4.99','cozy-coloring-pages'),('journal-prompts','pin-journal.svg','2027 Journal Prompts','36 gentle journal prompts with lined writing space for a calmer, clearer year.','4.99','2027-journal-prompts'),('planner-bundle','pin-bundle.svg','2027 Planner Bundle','January planner, vision board, budget planner and habit tracker in one bundle.','9.99','2027-planner-bundle'),('ai-prompt-pack','pin-ai.svg','Printable Seller AI Prompt Pack','60 original prompts for product ideas, listings, Pinterest and SEO.','7.99','printable-seller-ai-prompts'),('plan-your-week','pin-workbook.svg','Plan Your Week Workbook','A 7-lesson printable workbook course for calmer, clearer weeks.','6.99','plan-your-week-workbook')]:
+  write(S+'/'+_slug+'.html',"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>"+_name+" | PrintCardHub</title><meta name='description' content='"+_desc+" $"+_pr+" on Gumroad.'><meta property='og:image' content='https://printcardhub.github.io/"+_img+"'></head><body style='font-family:Arial;max-width:760px;margin:40px auto;padding:0 20px;color:#263238'><p><a href='/'>PrintCardHub</a></p><h1>"+_name+"</h1><img src='/"+_img+"' alt='"+_name+"' width='500' height='750' style='max-width:100%;height:auto'><p>"+_desc+"</p><p><strong>$"+_pr+"</strong></p><p><a href='https://freelanceclientkit.gumroad.com/l/"+_g+"'>Buy on Gumroad</a></p></body></html>")
+except Exception:
+ pass
+
 # v20 portrait pin images
 try:
  _pins=[('pin-coloring.svg','#fff3e0','Cozy Coloring','Pages','12 bold and easy pages','$4.99'),('pin-journal.svg','#e8f5e9','2027 Journal','Prompts','36 gentle prompts','$4.99'),('pin-bundle.svg','#fff8e1','2027 Planner','Bundle','4 planners in one','$9.99'),('pin-ai.svg','#e3f2fd','AI Prompt Pack','for Sellers','60 original prompts','$7.99'),('pin-workbook.svg','#f3e5f5','Plan Your','Week','7-lesson workbook','$6.99')]
