@@ -282,3 +282,19 @@ try:
   write(_ip,_pre+_sep+_post)
 except Exception:
  pass
+
+
+# v17: saveable Pinterest preview images on main pages
+try:
+  def _svg(fn,t,s,c):
+    x="<svg xmlns='http://www.w3.org/2000/svg' width='1000' height='1500'><rect width='1000' height='1500' fill='"+c+"'/><text x='500' y='620' font-family='Georgia' font-size='82' fill='#263238' text-anchor='middle'>"+t+"</text><text x='500' y='730' font-family='Arial' font-size='42' fill='#455a64' text-anchor='middle'>"+s+"</text><text x='500' y='1350' font-family='Arial' font-size='36' fill='#607d8b' text-anchor='middle'>PrintCardHub - print at home</text></svg>"
+    write(S+'/'+fn,x)
+  _svg('preview-planners.svg','2027 Planners','Goals, habits, money and months','#e8f5e9')
+  _svg('preview-cards.svg','Printable Cards','Birthday, thank you and more','#fff3e0')
+  _svg('preview-home.svg','PrintCardHub','Printable cards and planners','#e3f2fd')
+  for _fn,_img,_alt in [('planners.html','preview-planners.svg','2027 printable planners preview'),('free-cards.html','preview-cards.svg','Printable greeting cards preview'),('index.html','preview-home.svg','PrintCardHub printable cards and planners preview')]:
+    _p=S+'/'+_fn;_h=read(_p)
+    if _h and _img not in _h and '</main>' in _h:
+      write(_p,_h.replace('</main>',"<figure style='text-align:center'><img src='"+_img+"' alt='"+_alt+"' width='1000' height='1500' loading='lazy' style='max-width:420px;width:100%;height:auto'></figure></main>",1))
+except Exception:
+ pass
