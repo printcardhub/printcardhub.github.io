@@ -438,3 +438,19 @@ try:
   write(_p,_h)
 except Exception:
  pass
+
+# v30 dedupe habit, meal cover, free-to-paid path
+try:
+ _p=S+'/planners.html';_h=read(_p)
+ if _h:
+  _hab="<div class='pch-cover pch-habit'><b>2027 Habit Tracker</b><span>Printable Planner</span></div>"
+  _h=_h.replace(_hab+_hab,_hab)
+  if 'pch-cover pch-meal' not in _h:
+   _cov="<div class='pch-cover pch-meal'><b>Weekly Meal Planner</b><span>Printable Planner</span></div>"
+   _h=re.sub(r'(<h3[^>]*>Weekly Meal Planner)',_cov+r'\1',_h,count=1)
+  if 'free-sample-to-paid' not in _h:
+   _cta="<section id='free-sample-to-paid' style='background:#123c33;color:#fff;border-radius:20px;padding:24px;margin:28px 0'><h2 style='color:#fff'>Start free, then plan the whole year</h2><p>Try the free printable cards first, then get the full 16-page 2027 Fitness Tracker &amp; Workout Planner for $4.99.</p><p><a href='/free-cards' style='color:#ffd98a;font-weight:700'>Get free printable cards</a> &nbsp; <a href='https://freelanceclientkit.gumroad.com/l/2027-fitness-tracker-workout-planner-printable' style='background:#c49a3f;color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700'>Buy the Fitness Tracker - $4.99</a></p></section>"
+   _h=re.sub(r'(<h2[^>]*>New 2027 planners</h2>)',_cta+r'\1',_h,count=1)
+  write(_p,_h)
+except Exception:
+ pass
