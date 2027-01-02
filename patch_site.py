@@ -401,3 +401,26 @@ try:
   if _h and "data-pch='premium'" not in _h: write(_p,_h.replace('</head>',_css+'</head>',1))
 except Exception:
  pass
+
+# v28 fitness premium cards and sitemap
+try:
+ _p=S+'/planners.html';_h=read(_p)
+ if _h and 'fitness-tracker-premium' not in _h:
+  _css="<style data-pch='fitness-premium'>.pch-card{background:#fff;border:1px solid #e8ddc9;border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(38,50,56,.16);padding:0 0 20px;margin:18px 0}.pch-card h3,.pch-card p{padding-left:20px;padding-right:20px}.pch-cover{min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px 20px;color:#fff;box-sizing:border-box}.pch-cover b{font-size:27px;line-height:1.18}.pch-cover span{margin-top:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}.pch-fitness{background:linear-gradient(145deg,#123c33,#2f7d5b 55%,#c49a3f)}.pch-budget{background:linear-gradient(145deg,#243447,#58708f 55%,#c49a3f)}.pch-habit{background:linear-gradient(145deg,#4a2c5a,#8a5a9e 55%,#d9a441)}.pch-reading{background:linear-gradient(145deg,#5a2d20,#a05c3b 55%,#d9b36a)}.pch-meal{background:linear-gradient(145deg,#274e13,#6a994e 55%,#e0b458)}article img{max-width:100%;height:auto;object-fit:contain}@media(max-width:640px){.pch-cover{min-height:155px}.pch-cover b{font-size:23px}}</style>"
+  _h=_h.replace('</head>',_css+'</head>',1)
+  _fit="<article class='pch-card' id='fitness-tracker-premium'><div class='pch-cover pch-fitness'><b>2027 Fitness Tracker</b><span>Workout Planner Printable</span></div><h3>2027 Fitness Tracker &amp; Workout Planner Printable - 16 pages, $4.99</h3><p>Log workouts and exercises, track habits and measurements, set goals and review progress all year. Print at home or use the PDF digitally.</p><p><a href='https://freelanceclientkit.gumroad.com/l/2027-fitness-tracker-workout-planner-printable'>Get the 2027 Fitness Tracker - $4.99</a></p></article>"
+  _h=re.sub(r'(<h2[^>]*>New 2027 planners</h2>)',r'\1'+_fit,_h,count=1)
+  for _name,_cls,_sub in [('2027 Budget Planner','pch-budget','Budget Planner'),('2027 Habit Tracker','pch-habit','Habit Tracker'),('2027 Reading Log','pch-reading','Reading Log'),('2027 Meal Planner','pch-meal','Meal Planner')]:
+   _cov="<div class='pch-cover "+_cls+"'><b>2027 "+_sub+"</b><span>Printable Planner</span></div>"
+   _h=re.sub(r'(<h3[^>]*>'+re.escape(_name)+')',_cov+r'\1',_h,count=1)
+  write(_p,_h)
+except Exception:
+ pass
+try:
+ _p=S+'/sitemap.xml';_h=read(_p)
+ if _h:
+  _h=_h.replace('<url>\n<loc>https://printcardhub.github.io/card-studio/</loc>\n<lastmod>2026-12-30</lastmod>\n</url>\n','')
+  _h=re.sub(r'(<loc>https://printcardhub.github.io/planners</loc>\s*<lastmod>)[^<]+',r'\g<1>2027-01-02',_h)
+  write(_p,_h)
+except Exception:
+ pass
