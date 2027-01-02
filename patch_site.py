@@ -454,3 +454,11 @@ try:
   write(_p,_h)
 except Exception:
  pass
+# v31 budget price match
+try:
+ _p=S+'/planners.html';_h=read(_p)
+ if _h:
+  _h=_h.replace('2027 Budget &amp; Bill Planner Printable - 16 pages, $4.99','2027 Budget &amp; Bill Planner Printable - 16 pages, $5.99').replace('2027 Budget & Bill Planner Printable - 16 pages, $4.99','2027 Budget & Bill Planner Printable - 16 pages, $5.99').replace('Get the 2027 Budget Planner - $4.99','Get the 2027 Budget Planner - $5.99')
+  write(_p,_h)
+except Exception:
+ pass
