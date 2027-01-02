@@ -424,3 +424,17 @@ try:
   write(_p,_h)
 except Exception:
  pass
+
+# v29 premium covers correct headings
+try:
+ _p=S+'/planners.html';_h=read(_p)
+ if _h and 'pch-cover pch-budget' not in _h:
+  for _name,_cls,_sub in [('2027 Budget &amp; Bill Planner','pch-budget','Budget Planner'),('2027 Habit Tracker &amp; Goal Planner','pch-habit','Habit Tracker'),('2027 Reading Tracker','pch-reading','Reading Tracker'),('2027 Weekly Meal Planner','pch-meal','Meal Planner')]:
+   _cov="<div class='pch-cover "+_cls+"'><b>2027 "+_sub+"</b><span>Printable Planner</span></div>"
+   _h2=re.sub(r'(<h3[^>]*>'+re.escape(_name)+')',_cov+r'\1',_h,count=1)
+   if _h2==_h:
+    _h2=re.sub(r'(<h3[^>]*>'+re.escape(_name.replace('&amp;','&'))+')',_cov+r'\1',_h,count=1)
+   _h=_h2
+  write(_p,_h)
+except Exception:
+ pass
