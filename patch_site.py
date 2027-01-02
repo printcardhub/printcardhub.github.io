@@ -462,3 +462,19 @@ try:
   write(_p,_h)
 except Exception:
  pass
+# v32 sitemap dedupe
+try:
+ _p=S+'/sitemap.xml';_h=read(_p)
+ if _h:
+  _h=re.sub(r'<url>\s*<loc>https://printcardhub.github.io/card-studio/</loc>\s*<lastmod>2026-12-30</lastmod>\s*</url>','',_h)
+  write(_p,_h)
+except Exception:
+ pass
+
+
+
+
+
+
+
+
